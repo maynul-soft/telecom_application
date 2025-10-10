@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:telecom_project/core/color/app_colors.dart';
-import 'package:telecom_project/features/home/hoem_screen_controller.dart';
+import 'package:telecom_project/features/home/home_screen_controller.dart';
 import 'package:get/get.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Get.find<HoemScreenController>().checkPermission();
+      Get.find<HomeScreenController>().checkPermission();
     });
   }
 
@@ -27,7 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          GetBuilder<HoemScreenController>(
+          GetBuilder<HomeScreenController>(
             builder: (controller) {
               return GestureDetector(
                 onTap: () {
@@ -84,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return showModalBottomSheet(
       context: context,
       builder: (_) {
-        final controller = Get.find<HoemScreenController>();
+        final controller = Get.find<HomeScreenController>();
         return Container(
           margin: EdgeInsets.all(10),
           width: double.infinity,
